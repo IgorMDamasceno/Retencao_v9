@@ -124,6 +124,8 @@ function saveOperationIntegrationConfig(payload) {
   const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
   const idx = getHeaderIndexMap_(headers);
   const slugIndex = idx.slugrota;
+  const companyIndex = idx.empresaid;
+  const domainIndex = idx.dominioid;
   var id = String(payload.id || '').trim();
   var lastRow = sheet.getLastRow();
   var range = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, sheet.getLastColumn()).getValues() : [];
@@ -139,14 +141,18 @@ function saveOperationIntegrationConfig(payload) {
   var normalizedOp = operation.toLowerCase();
   var normalizedTraffic = trafficType.toLowerCase();
   var normalizedSlug = routeSlug.toLowerCase();
+  var normalizedCompany = companyId.toLowerCase();
+  var normalizedDomain = domainId.toLowerCase();
   for (var j = 0; j < range.length; j++) {
     var existingId = String(range[j][idx.id] || '').trim();
     var existingOp = String(range[j][idx.operacao] || '').trim().toLowerCase();
     var existingTraffic = String(range[j][idx.tipotrafego] || '').trim().toLowerCase();
     var existingSlug = slugIndex == null ? '' : String(range[j][slugIndex] || '').trim().toLowerCase();
+    var existingCompany = companyIndex == null ? '' : String(range[j][companyIndex] || '').trim().toLowerCase();
+    var existingDomain = domainIndex == null ? '' : String(range[j][domainIndex] || '').trim().toLowerCase();
     var isSameRecord = existingId && id && existingId === id;
-    if (!isSameRecord && existingOp === normalizedOp && existingTraffic === normalizedTraffic && existingSlug === normalizedSlug) {
-      throw new Error('Já existe uma integração para esta operação, tráfego e slug de rota.');
+    if (!isSameRecord && existingOp === normalizedOp && existingTraffic === normalizedTraffic && existingSlug === normalizedSlug && existingCompany === normalizedCompany && existingDomain === normalizedDomain) {
+      throw new Error('Já existe uma integração para esta operação, tráfego, empresa, domínio e slug de rota.');
     }
   }
   if (!id) {
